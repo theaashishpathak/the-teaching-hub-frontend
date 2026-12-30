@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Compass, Phone, Plus, Minus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Compass, Phone } from "lucide-react";
 import { useDesign } from "@/context/DesignContext";
 import { founderData, siteData } from "@/data/site";
 import { cn, hasConfirmedContact } from "@/lib/utils";
 import { PageContainer } from "@/components/ui/page-container";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
+import { Accordion, type AccordionItemData } from "@/components/ui/accordion";
 
 const teachingAxioms = [
   {
@@ -43,26 +44,32 @@ const teachingAxioms = [
   },
 ];
 
-const founderQuestions = [
+const founderQuestions: AccordionItemData[] = [
   {
     id: "why-1-to-12",
-    q: "Why is The Teaching Hub structured for Classes 1 to 12 rather than only senior classes?",
-    a: "Strong habits in reading, reasoning, and problem-solving begin in the primary and middle school years. Structuring TTH from Class 1 to Class 12 ensures students build steady fundamentals early rather than rushing to fix gaps right before board exams.",
+    question:
+      "Why is The Teaching Hub structured for Classes 1 to 12 rather than only senior classes?",
+    answer:
+      "Strong habits in reading, reasoning, and problem-solving begin in the primary and middle school years. Structuring TTH from Class 1 to Class 12 ensures students build steady fundamentals early rather than rushing to fix gaps right before board exams.",
   },
   {
     id: "maths-influence",
-    q: "How does ER. Nitin Chauhan's Mathematics expertise shape a multi-subject institute?",
-    a: "Mathematics trains structured thinking, patience with difficult concepts, and step-by-step clarity. That same disciplined approach anchors how The Teaching Hub approaches academic coaching across subjects.",
+    question:
+      "How does ER. Nitin Chauhan's Mathematics expertise shape a multi-subject institute?",
+    answer:
+      "Mathematics trains structured thinking, patience with difficult concepts, and step-by-step clarity. That same disciplined approach anchors how The Teaching Hub approaches academic coaching across subjects.",
   },
   {
     id: "first-visit",
-    q: "What happens when a parent or student first connects with TTH?",
-    a: "Every enquiry starts with a straightforward conversation about the student's current class, subject needs, and batch availability so families have clear expectations before joining.",
+    question: "What happens when a parent or student first connects with TTH?",
+    answer:
+      "Every enquiry starts with a straightforward conversation about the student's current class, subject needs, and batch availability so families have clear expectations before joining.",
   },
   {
     id: "credentials",
-    q: "Where are verified qualifications and years of experience listed?",
-    a: "In keeping with TTH's commitment to factual accuracy, formal academic credentials and teaching history are kept in clearly marked placeholders below and will be published once supplied directly by ER. Nitin Chauhan.",
+    question: "Where are verified qualifications and years of experience listed?",
+    answer:
+      "In keeping with TTH's commitment to factual accuracy, formal academic credentials and teaching history are kept in clearly marked placeholders below and will be published once supplied directly by ER. Nitin Chauhan.",
   },
 ];
 
@@ -70,7 +77,6 @@ export function FounderView() {
   const { direction } = useDesign();
   const isEditorial = direction === "editorial";
   const [activeAxiomIdx, setActiveAxiomIdx] = useState(0);
-  const [openQuestionId, setOpenQuestionId] = useState<string | null>(founderQuestions[0].id);
 
   const activeAxiom = teachingAxioms[activeAxiomIdx] ?? teachingAxioms[0];
 
@@ -345,43 +351,8 @@ export function FounderView() {
               </p>
             </div>
 
-            <div className="lg:col-span-8 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-              {founderQuestions.map((item) => {
-                const isOpen = openQuestionId === item.id;
-                return (
-                  <div key={item.id} className="py-5">
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenQuestionId(isOpen ? null : item.id)}
-                      className="w-full flex items-start justify-between gap-6 text-left cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
-                    >
-                      <span className="font-display text-xl sm:text-2xl font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-                        {item.q}
-                      </span>
-                      <span className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border)] text-[var(--ink)]">
-                        {isOpen ? (
-                          <Minus className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                      </span>
-                    </button>
-                    <div
-                      className={cn(
-                        "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
-                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                      )}
-                    >
-                      <div className="overflow-hidden">
-                        <p className="pt-4 pr-10 text-sm sm:text-base leading-relaxed text-[var(--ink-muted)]">
-                          {item.a}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="lg:col-span-8">
+              <Accordion items={founderQuestions} />
             </div>
           </div>
         </PageContainer>
